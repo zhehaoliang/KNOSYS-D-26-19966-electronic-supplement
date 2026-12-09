@@ -1,0 +1,41 @@
+{
+  "title": "Electronic supplement and aggregate replay for Diagnosing Disagreement Observability Collapse in LLM Knowledge Verification: A Matched Test of Task-Aligned Views",
+  "upload_type": "software",
+  "publication_date": "2026-12-09",
+  "version": "1.0.0",
+  "language": "eng",
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Liang, Zhehao",
+      "affiliation": "College of Software, Jilin University, Changchun, Jilin 130012, China"
+    },
+    {
+      "name": "Liu, Lu",
+      "affiliation": "Jilin University, Changchun, Jilin 130012, China"
+    },
+    {
+      "name": "Peng, Tao",
+      "affiliation": "Jilin University, Changchun, Jilin 130012, China"
+    }
+  ],
+  "description": "<p>Electronic supplement accompanying the manuscript submitted to <em>Knowledge-Based Systems</em> (KNOSYS-D-26-19966), &ldquo;Diagnosing Disagreement Observability Collapse in LLM Knowledge Verification: A Matched Test of Task-Aligned Views&rdquo;.</p><p>The package contains the exact model-visible prompt templates and label parsers, frozen aggregate inputs, display tables, SSN evidence addenda, and offline replay scripts that regenerate the reported classification accuracy, fixed-error AUROC, interval estimates, and fixed-capacity expected capture results. Running <code>python replay_all.py</code> verifies the SHA-256 manifest and executes every aggregate replay; <code>python replay_all.py --averitec-dev dev.json --factcheck-gt gt.json</code> additionally replays the public AVeriTeC and KG600 prediction tables.</p><p><strong>Scope and limitations.</strong> Raw provider request journals, unreleased SSN construction cases, and claim text are not included, in line with commercial model service terms and benchmark redistribution constraints. The included frozen votes and aggregate inputs are sufficient to reproduce every metric reported in the manuscript; a small number of historical interval endpoints are stored archive values, as documented in the README.</p>",
+  "keywords": [
+    "large language models",
+    "knowledge verification",
+    "disagreement observability collapse",
+    "task-aligned multi-view verification",
+    "selective review",
+    "reproducibility"
+  ],
+  "related_identifiers": [
+    {
+      "relation": "is supplement to",
+      "identifier": "KNOSYS-D-26-19966",
+      "scheme": "other",
+      "resource_type": "publication-article"
+    }
+  ],
+  "notes": "Manuscript reference number KNOSYS-D-26-19966. Prepared for the revision of a submission to Knowledge-Based Systems."
+}

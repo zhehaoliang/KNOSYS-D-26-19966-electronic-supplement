@@ -1,0 +1,7 @@
+alias,dataset,public_key,exact_proposition,reference_regime,reference,SC3,FE3,G3,M3
+c46444caf17a,SSN,test/709,"(The Golden Compass, film language, French Language)",SSN construction label,0,000,001,000,011
+2fcf158e96f7,SSN,train/122041,"(1988 Summer Olympics, olympic_games sports, Canoe Sprint)",SSN construction label,1,000,000,000,001
+c90a3b1578e9,SSN,test/155,"(Academy Award for Best Director, award_nomination nominated_for, The Last Picture Show)",SSN construction label,0,001,000,101,111
+5524791f2455,KG600,1625,http://dbpedia.org/resource/Nikkor | http://dbpedia.org/property/type | subsidiary of Nikon Corp,Historical KG600 human reference,0,111,101,111,100
+30118f6cc33e,KG600,1397,http://dbpedia.org/resource/Tau_(sculpture) | http://dbpedia.org/property/widthImperial | 252,Historical KG600 human reference,1,100,101,000,000
+f59c23d3b161,KG600,1048,http://dbpedia.org/resource/Hangin'_Around_(Big_Brovaz_song) | http://dbpedia.org/ontology/Work/runtime | 3.4833333333333334,Historical KG600 human reference,1,000,000,000,000

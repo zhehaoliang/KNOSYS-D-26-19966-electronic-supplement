@@ -1,0 +1,115 @@
+\section{Exact R3 JSON prompt templates}\label{sup:prompts}
+
+The literal placeholder \texttt{[TRIPLE]} below is replaced by each locked UTF-8 triple. F1, F3 and the factual slot of M3 share the same model-visible prompt at the matching temperature; SC3 and A3 repetitions are byte-identical within an ID. The per-ID SHA-256 prompt and request manifests are retained with the accepted R3 epoch. The following is a template rendering, not a new request or a modification of any frozen prompt.
+
+\subsection*{mvca / Factual}
+
+\begin{quote}\small\sloppy Knowledge-graph triple: [TRIPLE]\\
+\\
+Verification perspective: Factual\\
+Perspective: FACTUAL EVIDENCE. Examine whether this exact claim is supported by known facts and whether you know counterevidence. Do not treat familiarity or plausibility alone as proof.\\
+Your final task is always the same: decide whether the given knowledge-graph triple is FACTUALLY VALID according to the stated relation and the entities. 'Valid' means the factual claim is true; 'Invalid' means the factual claim is false. A claim being grammatically natural, plausible, or type-compatible is not sufficient to call it Valid. Use the requested perspective only as evidence for this same factual-validity decision; do not change the meaning of the labels across prompts. If uncertain, make your best evidence-based binary judgment and do not default to Valid. Output exactly one complete JSON object with the single key \texttt{\char34}label\texttt{\char34} and value \texttt{\char34}Valid\texttt{\char34} or \texttt{\char34}Invalid\texttt{\char34}. Do not output reasoning, Markdown, or other fields.\\
+\\
+Return only the complete JSON object \{\texttt{\char34}label\texttt{\char34}:\texttt{\char34}Valid\texttt{\char34}\} or \{\texttt{\char34}label\texttt{\char34}:\texttt{\char34}Invalid\texttt{\char34}\}.\end{quote}
+
+\subsection*{mvca / Semantic}
+
+\begin{quote}\small\sloppy Knowledge-graph triple: [TRIPLE]\\
+\\
+Verification perspective: Semantic\\
+Perspective: RELATION SEMANTICS. Carefully interpret what the relation asserts between the subject and object. Check whether the interpreted claim is factually true; semantic coherence alone is not enough.\\
+Your final task is always the same: decide whether the given knowledge-graph triple is FACTUALLY VALID according to the stated relation and the entities. 'Valid' means the factual claim is true; 'Invalid' means the factual claim is false. A claim being grammatically natural, plausible, or type-compatible is not sufficient to call it Valid. Use the requested perspective only as evidence for this same factual-validity decision; do not change the meaning of the labels across prompts. If uncertain, make your best evidence-based binary judgment and do not default to Valid. Output exactly one complete JSON object with the single key \texttt{\char34}label\texttt{\char34} and value \texttt{\char34}Valid\texttt{\char34} or \texttt{\char34}Invalid\texttt{\char34}. Do not output reasoning, Markdown, or other fields.\\
+\\
+Return only the complete JSON object \{\texttt{\char34}label\texttt{\char34}:\texttt{\char34}Valid\texttt{\char34}\} or \{\texttt{\char34}label\texttt{\char34}:\texttt{\char34}Invalid\texttt{\char34}\}.\end{quote}
+
+\subsection*{mvca / Structural}
+
+\begin{quote}\small\sloppy Knowledge-graph triple: [TRIPLE]\\
+\\
+Verification perspective: Structural\\
+Perspective: STRUCTURAL CONSTRAINTS. Examine the relation's expected subject/object types and any relevant domain/range constraints as supporting evidence. Passing structural checks alone does not establish truth.\\
+Your final task is always the same: decide whether the given knowledge-graph triple is FACTUALLY VALID according to the stated relation and the entities. 'Valid' means the factual claim is true; 'Invalid' means the factual claim is false. A claim being grammatically natural, plausible, or type-compatible is not sufficient to call it Valid. Use the requested perspective only as evidence for this same factual-validity decision; do not change the meaning of the labels across prompts. If uncertain, make your best evidence-based binary judgment and do not default to Valid. Output exactly one complete JSON object with the single key \texttt{\char34}label\texttt{\char34} and value \texttt{\char34}Valid\texttt{\char34} or \texttt{\char34}Invalid\texttt{\char34}. Do not output reasoning, Markdown, or other fields.\\
+\\
+Return only the complete JSON object \{\texttt{\char34}label\texttt{\char34}:\texttt{\char34}Valid\texttt{\char34}\} or \{\texttt{\char34}label\texttt{\char34}:\texttt{\char34}Invalid\texttt{\char34}\}.\end{quote}
+
+\subsection*{sc3 / Sample\_1}
+
+\begin{quote}\small\sloppy Knowledge-graph triple: [TRIPLE]\\
+\\
+Independently verify the factual claim in the triple. Do not infer truth from plausibility alone.\\
+Your final task is always the same: decide whether the given knowledge-graph triple is FACTUALLY VALID according to the stated relation and the entities. 'Valid' means the factual claim is true; 'Invalid' means the factual claim is false. A claim being grammatically natural, plausible, or type-compatible is not sufficient to call it Valid. Use the requested perspective only as evidence for this same factual-validity decision; do not change the meaning of the labels across prompts. If uncertain, make your best evidence-based binary judgment and do not default to Valid. Output exactly one complete JSON object with the single key \texttt{\char34}label\texttt{\char34} and value \texttt{\char34}Valid\texttt{\char34} or \texttt{\char34}Invalid\texttt{\char34}. Do not output reasoning, Markdown, or other fields.\\
+\\
+Return only the complete JSON object \{\texttt{\char34}label\texttt{\char34}:\texttt{\char34}Valid\texttt{\char34}\} or \{\texttt{\char34}label\texttt{\char34}:\texttt{\char34}Invalid\texttt{\char34}\}.\end{quote}
+
+\subsection*{fact\_ensemble / FactPrompt\_1}
+
+\begin{quote}\small\sloppy Knowledge-graph triple: [TRIPLE]\\
+\\
+Verification perspective: FactPrompt\_1\\
+Assess the claim directly against your factual knowledge. Consider whether the subject actually stands in the stated relation to the object.\\
+Your final task is always the same: decide whether the given knowledge-graph triple is FACTUALLY VALID according to the stated relation and the entities. 'Valid' means the factual claim is true; 'Invalid' means the factual claim is false. A claim being grammatically natural, plausible, or type-compatible is not sufficient to call it Valid. Use the requested perspective only as evidence for this same factual-validity decision; do not change the meaning of the labels across prompts. If uncertain, make your best evidence-based binary judgment and do not default to Valid. Output exactly one complete JSON object with the single key \texttt{\char34}label\texttt{\char34} and value \texttt{\char34}Valid\texttt{\char34} or \texttt{\char34}Invalid\texttt{\char34}. Do not output reasoning, Markdown, or other fields.\\
+\\
+Return only the complete JSON object \{\texttt{\char34}label\texttt{\char34}:\texttt{\char34}Valid\texttt{\char34}\} or \{\texttt{\char34}label\texttt{\char34}:\texttt{\char34}Invalid\texttt{\char34}\}.\end{quote}
+
+\subsection*{fact\_ensemble / FactPrompt\_2}
+
+\begin{quote}\small\sloppy Knowledge-graph triple: [TRIPLE]\\
+\\
+Verification perspective: FactPrompt\_2\\
+Act as an evidence-focused fact checker. Look for concrete support or counterevidence for the exact triple, rather than general plausibility.\\
+Your final task is always the same: decide whether the given knowledge-graph triple is FACTUALLY VALID according to the stated relation and the entities. 'Valid' means the factual claim is true; 'Invalid' means the factual claim is false. A claim being grammatically natural, plausible, or type-compatible is not sufficient to call it Valid. Use the requested perspective only as evidence for this same factual-validity decision; do not change the meaning of the labels across prompts. If uncertain, make your best evidence-based binary judgment and do not default to Valid. Output exactly one complete JSON object with the single key \texttt{\char34}label\texttt{\char34} and value \texttt{\char34}Valid\texttt{\char34} or \texttt{\char34}Invalid\texttt{\char34}. Do not output reasoning, Markdown, or other fields.\\
+\\
+Return only the complete JSON object \{\texttt{\char34}label\texttt{\char34}:\texttt{\char34}Valid\texttt{\char34}\} or \{\texttt{\char34}label\texttt{\char34}:\texttt{\char34}Invalid\texttt{\char34}\}.\end{quote}
+
+\subsection*{fact\_ensemble / FactPrompt\_3}
+
+\begin{quote}\small\sloppy Knowledge-graph triple: [TRIPLE]\\
+\\
+Verification perspective: FactPrompt\_3\\
+Try to falsify the exact claim: check whether a known counterexample or contradictory fact makes it false. Then make the binary factual-validity decision.\\
+Your final task is always the same: decide whether the given knowledge-graph triple is FACTUALLY VALID according to the stated relation and the entities. 'Valid' means the factual claim is true; 'Invalid' means the factual claim is false. A claim being grammatically natural, plausible, or type-compatible is not sufficient to call it Valid. Use the requested perspective only as evidence for this same factual-validity decision; do not change the meaning of the labels across prompts. If uncertain, make your best evidence-based binary judgment and do not default to Valid. Output exactly one complete JSON object with the single key \texttt{\char34}label\texttt{\char34} and value \texttt{\char34}Valid\texttt{\char34} or \texttt{\char34}Invalid\texttt{\char34}. Do not output reasoning, Markdown, or other fields.\\
+\\
+Return only the complete JSON object \{\texttt{\char34}label\texttt{\char34}:\texttt{\char34}Valid\texttt{\char34}\} or \{\texttt{\char34}label\texttt{\char34}:\texttt{\char34}Invalid\texttt{\char34}\}.\end{quote}
+
+\subsection*{all\_in\_one / AllInOne\_1}
+
+\begin{quote}\small\sloppy Knowledge-graph triple: [TRIPLE]\\
+\\
+Check the factual claim by jointly considering (1) known factual evidence, (2) the meaning of the relation, and (3) entity types and structural constraints. These are evidence sources for one final factual-validity judgment, not separate labels.\\
+Your final task is always the same: decide whether the given knowledge-graph triple is FACTUALLY VALID according to the stated relation and the entities. 'Valid' means the factual claim is true; 'Invalid' means the factual claim is false. A claim being grammatically natural, plausible, or type-compatible is not sufficient to call it Valid. Use the requested perspective only as evidence for this same factual-validity decision; do not change the meaning of the labels across prompts. If uncertain, make your best evidence-based binary judgment and do not default to Valid. Output exactly one complete JSON object with the single key \texttt{\char34}label\texttt{\char34} and value \texttt{\char34}Valid\texttt{\char34} or \texttt{\char34}Invalid\texttt{\char34}. Do not output reasoning, Markdown, or other fields.\\
+\\
+Return only the complete JSON object \{\texttt{\char34}label\texttt{\char34}:\texttt{\char34}Valid\texttt{\char34}\} or \{\texttt{\char34}label\texttt{\char34}:\texttt{\char34}Invalid\texttt{\char34}\}.\end{quote}
+
+\subsection*{generic\_diversity / Generic\_Direct}
+
+\begin{quote}\small\sloppy Knowledge-graph triple: [TRIPLE]\\
+\\
+Verification perspective: Generic\_Direct\\
+Use a direct, independent fact-checking approach to decide whether the exact triple is true.\\
+Your final task is always the same: decide whether the given knowledge-graph triple is FACTUALLY VALID according to the stated relation and the entities. 'Valid' means the factual claim is true; 'Invalid' means the factual claim is false. A claim being grammatically natural, plausible, or type-compatible is not sufficient to call it Valid. Use the requested perspective only as evidence for this same factual-validity decision; do not change the meaning of the labels across prompts. If uncertain, make your best evidence-based binary judgment and do not default to Valid. Output exactly one complete JSON object with the single key \texttt{\char34}label\texttt{\char34} and value \texttt{\char34}Valid\texttt{\char34} or \texttt{\char34}Invalid\texttt{\char34}. Do not output reasoning, Markdown, or other fields.\\
+\\
+Return only the complete JSON object \{\texttt{\char34}label\texttt{\char34}:\texttt{\char34}Valid\texttt{\char34}\} or \{\texttt{\char34}label\texttt{\char34}:\texttt{\char34}Invalid\texttt{\char34}\}.\end{quote}
+
+\subsection*{generic\_diversity / Generic\_Counterevidence}
+
+\begin{quote}\small\sloppy Knowledge-graph triple: [TRIPLE]\\
+\\
+Verification perspective: Generic\_Counterevidence\\
+Use a skeptical verification approach: search your knowledge for reasons the exact triple could be false.\\
+Your final task is always the same: decide whether the given knowledge-graph triple is FACTUALLY VALID according to the stated relation and the entities. 'Valid' means the factual claim is true; 'Invalid' means the factual claim is false. A claim being grammatically natural, plausible, or type-compatible is not sufficient to call it Valid. Use the requested perspective only as evidence for this same factual-validity decision; do not change the meaning of the labels across prompts. If uncertain, make your best evidence-based binary judgment and do not default to Valid. Output exactly one complete JSON object with the single key \texttt{\char34}label\texttt{\char34} and value \texttt{\char34}Valid\texttt{\char34} or \texttt{\char34}Invalid\texttt{\char34}. Do not output reasoning, Markdown, or other fields.\\
+\\
+Return only the complete JSON object \{\texttt{\char34}label\texttt{\char34}:\texttt{\char34}Valid\texttt{\char34}\} or \{\texttt{\char34}label\texttt{\char34}:\texttt{\char34}Invalid\texttt{\char34}\}.\end{quote}
+
+\subsection*{generic\_diversity / Generic\_ClaimDecomposition}
+
+\begin{quote}\small\sloppy Knowledge-graph triple: [TRIPLE]\\
+\\
+Verification perspective: Generic\_ClaimDecomposition\\
+Break the triple into subject, relation, and object, interpret the complete claim, and judge its factual truth.\\
+Your final task is always the same: decide whether the given knowledge-graph triple is FACTUALLY VALID according to the stated relation and the entities. 'Valid' means the factual claim is true; 'Invalid' means the factual claim is false. A claim being grammatically natural, plausible, or type-compatible is not sufficient to call it Valid. Use the requested perspective only as evidence for this same factual-validity decision; do not change the meaning of the labels across prompts. If uncertain, make your best evidence-based binary judgment and do not default to Valid. Output exactly one complete JSON object with the single key \texttt{\char34}label\texttt{\char34} and value \texttt{\char34}Valid\texttt{\char34} or \texttt{\char34}Invalid\texttt{\char34}. Do not output reasoning, Markdown, or other fields.\\
+\\
+Return only the complete JSON object \{\texttt{\char34}label\texttt{\char34}:\texttt{\char34}Valid\texttt{\char34}\} or \{\texttt{\char34}label\texttt{\char34}:\texttt{\char34}Invalid\texttt{\char34}\}.\end{quote}
+
+\section*{Parsing and request envelope}
+
+Every condition requests \texttt{deepseek-flash} with thinking disabled, \texttt{response\_format=json\_object} and \texttt{max\_tokens=128}; temperature is specified by the ten-arm condition matrix. A response is accepted only if parsing yields one complete JSON object with exactly one string key \texttt{label} whose value is \texttt{Valid} or \texttt{Invalid}, and \texttt{finish\_reason=stop}. Duplicate keys, extra fields, partial objects and natural-language fallbacks are rejected. The R3 technical audit records 46,800 valid logical slots and no retries.

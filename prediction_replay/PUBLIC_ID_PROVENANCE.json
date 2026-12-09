@@ -1,0 +1,34 @@
+{
+  "sources": {
+    "averitec": {
+      "url": "https://raw.githubusercontent.com/MichSchli/AVeriTeC/7c62d1ec8df3fb560d6efe2b85fa191135636f81/data/dev.json",
+      "sha256": "499793726b4a5406780928a3d9dedc48d6dd53de778f22437d129cacdb08e300"
+    },
+    "train": {
+      "url": "https://raw.githubusercontent.com/DeepGraphLearning/KnowledgeGraphEmbedding/master/data/FB15k-237/train.txt",
+      "sha256": "6e4c2782169af21e9743f3b1d200886f5d595bf6bc504ec1351720949c5cdfae"
+    },
+    "valid": {
+      "url": "https://raw.githubusercontent.com/DeepGraphLearning/KnowledgeGraphEmbedding/master/data/FB15k-237/valid.txt",
+      "sha256": "cf6309010852f6a8d47a45df830a426415d1ee6f7a3970a8376ff1fb81db4a5c"
+    },
+    "test": {
+      "url": "https://raw.githubusercontent.com/DeepGraphLearning/KnowledgeGraphEmbedding/master/data/FB15k-237/test.txt",
+      "sha256": "5711cf41623ceb4eacc50eb6108a3ca6565c7492e3caaf82a3e355cc660d1574"
+    },
+    "kg": {
+      "url": "https://github.com/FactCheck-AI/FactCheck/tree/main/dataset/DBpedia/data",
+      "kg_sha256": "c66373e275c11ebbb45f386041d99c9876a5b312e73e093ec945619c720336e7",
+      "gt_sha256": "984e4f3ac17ec4462effbc47e6cffd4f7833b058f2cfac1a13b0b145539a9bfc"
+    }
+  },
+  "coverage": {
+    "ssn_cases": 1017,
+    "ssn_frozen_total": 1800,
+    "ssn_prediction_rows": 10170,
+    "averitec_cases": 425,
+    "kg600_cases": 600,
+    "external_prediction_rows": 16400,
+    "table7_cases": 6
+  }
+}

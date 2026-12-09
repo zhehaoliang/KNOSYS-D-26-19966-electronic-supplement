@@ -1,0 +1,48 @@
+Licensing and reuse terms
+=========================
+
+This release contains two classes of material, licensed separately.
+
+1. Code
+   All Python source files in this package, including replay_all.py,
+   replay_component_counts.py, replay_supplemental.py, replay_public_votes.py,
+   protocol/r3_label_parser.py, and protocol/v2_protocol.py, are released under
+   the MIT License:
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in
+   all copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.
+
+   Copyright (c) 2026 Zhehao Liang, Lu Liu, Tao Peng.
+
+2. Data, tables and documentation
+   All CSV, JSON, NPZ, TeX and Markdown files that record experimental outputs,
+   aggregate inputs, display tables or documentation are released under the
+   Creative Commons Attribution 4.0 International License (CC BY 4.0).
+   https://creativecommons.org/licenses/by/4.0/
+
+Third-party material
+--------------------
+This package does not redistribute the AVeriTeC, KG600/FactCheck DBpedia,
+FB15k-237 or SSN benchmark corpora. It ships only derived binary votes,
+aggregate statistics, and public record keys. Anyone acquiring the upstream
+releases must comply with the upstream terms; AVeriTeC reference data is
+distributed under CC BY-NC 4.0, and the FactCheck DBpedia repository is
+distributed under an MIT notice, reproduced in prediction_replay/FACTCHECK_LICENSE.txt.
+
+No raw commercial model provider journals, request identifiers, account data or
+claim text are included in this release.

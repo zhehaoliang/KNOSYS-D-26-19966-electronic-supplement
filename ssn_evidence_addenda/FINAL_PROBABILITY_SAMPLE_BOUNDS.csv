@@ -1,0 +1,4 @@
+﻿stratum,N,n,population_weight,inclusion_probability,agree,conflict,insufficient,not_reviewed,worst_lower,worst_upper,ci_lower_count,ci_upper_count
+H1,904,151,113/225,151/904,23,0,31,97,0,128/151,0,818
+H2,113,20,113/1800,20/113,0,5,6,9,1/4,1,9,113
+H3,783,129,87/200,43/261,3,1,16,109,1/129,42/43,1,779

@@ -1,0 +1,13 @@
+{
+  "mode": "accepted_qwen_handoff",
+  "common_cases": 1799,
+  "deepseek_full_fixed_errors": 562,
+  "deepseek_common_fixed_errors": 561,
+  "challenger_common_fixed_errors": 699,
+  "replay_comparisons_per_panel": 54,
+  "interaction_rows": 72,
+  "diagnostic_budget_rows": 120,
+  "reference_layers": 5,
+  "included_common_flip_scenarios": 2,
+  "inferential_threshold_met": true
+}

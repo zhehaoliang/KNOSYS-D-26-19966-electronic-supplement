@@ -1,0 +1,1293 @@
+{
+  "status": "FROZEN_OFFLINE_EXECUTION_BLOCKED",
+  "case_count": 1800,
+  "planned_slots": 43200,
+  "arms": [
+    "SC3",
+    "FE3",
+    "G3",
+    "M3"
+  ],
+  "temperatures": [
+    0,
+    0.7
+  ],
+  "slots_per_cell": 5400,
+  "requests_per_case_per_cell": 3,
+  "route": {
+    "url": "https://api.deepseek.com/chat/completions",
+    "model": "deepseek-flash",
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 128,
+    "stream": false,
+    "max_attempts": 1,
+    "temperature_parameter": [
+      0,
+      0.7
+    ],
+    "timeouts": {
+      "connect_seconds": 8,
+      "read_seconds": 60
+    },
+    "concurrency": 1,
+    "window_limit_hours": 18
+  },
+  "ordering": {
+    "ledger": "VERIFIED_BUDGET_AND_SLOT_LEDGER.csv",
+    "seed": 2026120204,
+    "python": "3.11.7",
+    "algorithm": "Seeded shuffle of case IDs sorted lexically, then three consecutive waves per case. Random prompt-slot permutation within each cell and independent permutation of eight cells in each wave. Follow ledger ordinal with single in-flight request.",
+    "ledger_sha256": "55043b6849df6424ef81f678ca3dba72df80c2f4dc01b7faa099b8e01d2897dd"
+  },
+  "scoring": {
+    "valid_label": "Valid",
+    "invalid_label": "Invalid",
+    "majority": "at least 2 of 3 valid parsed votes for the same class",
+    "risk": "1 for 2–1 split, 0 for unanimity",
+    "comparison_sample": "common complete across all 24 slots",
+    "fixed_error": "same-window SC3 T=0.7 three-vote majority differs from locked SSN construction reference",
+    "balanced_accuracy": "mean of Valid and Invalid reference recall",
+    "capture": "K=ceil(0.18*n), expected fixed errors selected divided by number of fixed errors, fractional tied-boundary selection",
+    "sensitivity_anchor": {
+      "label": "same-temperature SC3 errors",
+      "inference": "separate sensitivity family of 18 contrasts, AUROC and capture only, 6 interactions and 12 direct; class endpoints unchanged"
+    },
+    "paired_diagnostics": {
+      "within_each_temperature": "for each arm against same-temperature SC3 count corrections, harms, and generated/lost warnings; also report against primary T=.7 anchor where different",
+      "between_temperatures": "for each arm report T=.7 relative to T=0 transitions for each diagnostic; common masks and explicit denominators",
+      "intervals": "descriptive point counts, rates and exploratory unadjusted component intervals for rates"
+    },
+    "minimum_complete_cases": 1710,
+    "anchor_coverage_sensitivity": "point-only, on cases with complete SC3 T=.7; unavailable arms use same-case SC3 T=.7 majority and risk; report count of fallback per cell",
+    "invalid_handling": "Keep raw bytes, HTTP, usage and parse state. No imputation in primary or same-temperature analyses, no retry or replacement. Invalid outputs with known receipt, route and bounded cost may stay as local missing."
+  },
+  "inference": {
+    "method": "percentile paired nonparametric bootstrap on frozen R3 relation groups with shared PCG64 multinomial weights for all methods, temperatures and endpoints",
+    "components": 191,
+    "draws": 20000,
+    "seed": 44,
+    "quantile": "linear",
+    "recompute_k_each_draw": true,
+    "valid_draw_min": 19000,
+    "across_family_claim": "95% simultaneous coverage is nominal and within each family",
+    "families": [
+      {
+        "id": "interaction",
+        "size": 12,
+        "tails": [
+          0.0020833333333333333,
+          0.9979166666666667
+        ],
+        "contrasts": [
+          {
+            "id": "I_SC3_accuracy",
+            "endpoint": "accuracy",
+            "control": "SC3",
+            "terms": [
+              [
+                "M3",
+                0.7,
+                1
+              ],
+              [
+                "SC3",
+                0.7,
+                -1
+              ],
+              [
+                "M3",
+                0,
+                -1
+              ],
+              [
+                "SC3",
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "id": "I_SC3_balanced_accuracy",
+            "endpoint": "balanced_accuracy",
+            "control": "SC3",
+            "terms": [
+              [
+                "M3",
+                0.7,
+                1
+              ],
+              [
+                "SC3",
+                0.7,
+                -1
+              ],
+              [
+                "M3",
+                0,
+                -1
+              ],
+              [
+                "SC3",
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "id": "I_SC3_fixed_error_AUROC",
+            "endpoint": "fixed_error_AUROC",
+            "control": "SC3",
+            "terms": [
+              [
+                "M3",
+                0.7,
+                1
+              ],
+              [
+                "SC3",
+                0.7,
+                -1
+              ],
+              [
+                "M3",
+                0,
+                -1
+              ],
+              [
+                "SC3",
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "id": "I_SC3_fixed_error_capture",
+            "endpoint": "fixed_error_capture",
+            "control": "SC3",
+            "terms": [
+              [
+                "M3",
+                0.7,
+                1
+              ],
+              [
+                "SC3",
+                0.7,
+                -1
+              ],
+              [
+                "M3",
+                0,
+                -1
+              ],
+              [
+                "SC3",
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "id": "I_FE3_accuracy",
+            "endpoint": "accuracy",
+            "control": "FE3",
+            "terms": [
+              [
+                "M3",
+                0.7,
+                1
+              ],
+              [
+                "FE3",
+                0.7,
+                -1
+              ],
+              [
+                "M3",
+                0,
+                -1
+              ],
+              [
+                "FE3",
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "id": "I_FE3_balanced_accuracy",
+            "endpoint": "balanced_accuracy",
+            "control": "FE3",
+            "terms": [
+              [
+                "M3",
+                0.7,
+                1
+              ],
+              [
+                "FE3",
+                0.7,
+                -1
+              ],
+              [
+                "M3",
+                0,
+                -1
+              ],
+              [
+                "FE3",
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "id": "I_FE3_fixed_error_AUROC",
+            "endpoint": "fixed_error_AUROC",
+            "control": "FE3",
+            "terms": [
+              [
+                "M3",
+                0.7,
+                1
+              ],
+              [
+                "FE3",
+                0.7,
+                -1
+              ],
+              [
+                "M3",
+                0,
+                -1
+              ],
+              [
+                "FE3",
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "id": "I_FE3_fixed_error_capture",
+            "endpoint": "fixed_error_capture",
+            "control": "FE3",
+            "terms": [
+              [
+                "M3",
+                0.7,
+                1
+              ],
+              [
+                "FE3",
+                0.7,
+                -1
+              ],
+              [
+                "M3",
+                0,
+                -1
+              ],
+              [
+                "FE3",
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "id": "I_G3_accuracy",
+            "endpoint": "accuracy",
+            "control": "G3",
+            "terms": [
+              [
+                "M3",
+                0.7,
+                1
+              ],
+              [
+                "G3",
+                0.7,
+                -1
+              ],
+              [
+                "M3",
+                0,
+                -1
+              ],
+              [
+                "G3",
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "id": "I_G3_balanced_accuracy",
+            "endpoint": "balanced_accuracy",
+            "control": "G3",
+            "terms": [
+              [
+                "M3",
+                0.7,
+                1
+              ],
+              [
+                "G3",
+                0.7,
+                -1
+              ],
+              [
+                "M3",
+                0,
+                -1
+              ],
+              [
+                "G3",
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "id": "I_G3_fixed_error_AUROC",
+            "endpoint": "fixed_error_AUROC",
+            "control": "G3",
+            "terms": [
+              [
+                "M3",
+                0.7,
+                1
+              ],
+              [
+                "G3",
+                0.7,
+                -1
+              ],
+              [
+                "M3",
+                0,
+                -1
+              ],
+              [
+                "G3",
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "id": "I_G3_fixed_error_capture",
+            "endpoint": "fixed_error_capture",
+            "control": "G3",
+            "terms": [
+              [
+                "M3",
+                0.7,
+                1
+              ],
+              [
+                "G3",
+                0.7,
+                -1
+              ],
+              [
+                "M3",
+                0,
+                -1
+              ],
+              [
+                "G3",
+                0,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "direct",
+        "size": 24,
+        "tails": [
+          0.0010416666666666667,
+          0.9989583333333333
+        ],
+        "contrasts": [
+          {
+            "id": "D_T00_SC3_accuracy",
+            "endpoint": "accuracy",
+            "control": "SC3",
+            "temperature": 0,
+            "terms": [
+              [
+                "M3",
+                0,
+                1
+              ],
+              [
+                "SC3",
+                0,
+                -1
+              ]
+            ]
+          },
+          {
+            "id": "D_T00_SC3_balanced_accuracy",
+            "endpoint": "balanced_accuracy",
+            "control": "SC3",
+            "temperature": 0,
+            "terms": [
+              [
+                "M3",
+                0,
+                1
+              ],
+              [
+                "SC3",
+                0,
+                -1
+              ]
+            ]
+          },
+          {
+            "id": "D_T00_SC3_fixed_error_AUROC",
+            "endpoint": "fixed_error_AUROC",
+            "control": "SC3",
+            "temperature": 0,
+            "terms": [
+              [
+                "M3",
+                0,
+                1
+              ],
+              [
+                "SC3",
+                0,
+                -1
+              ]
+            ]
+          },
+          {
+            "id": "D_T00_SC3_fixed_error_capture",
+            "endpoint": "fixed_error_capture",
+            "control": "SC3",
+            "temperature": 0,
+            "terms": [
+              [
+                "M3",
+                0,
+                1
+              ],
+              [
+                "SC3",
+                0,
+                -1
+              ]
+            ]
+          },
+          {
+            "id": "D_T00_FE3_accuracy",
+            "endpoint": "accuracy",
+            "control": "FE3",
+            "temperature": 0,
+            "terms": [
+              [
+                "M3",
+                0,
+                1
+              ],
+              [
+                "FE3",
+                0,
+                -1
+              ]
+            ]
+          },
+          {
+            "id": "D_T00_FE3_balanced_accuracy",
+            "endpoint": "balanced_accuracy",
+            "control": "FE3",
+            "temperature": 0,
+            "terms": [
+              [
+                "M3",
+                0,
+                1
+              ],
+              [
+                "FE3",
+                0,
+                -1
+              ]
+            ]
+          },
+          {
+            "id": "D_T00_FE3_fixed_error_AUROC",
+            "endpoint": "fixed_error_AUROC",
+            "control": "FE3",
+            "temperature": 0,
+            "terms": [
+              [
+                "M3",
+                0,
+                1
+              ],
+              [
+                "FE3",
+                0,
+                -1
+              ]
+            ]
+          },
+          {
+            "id": "D_T00_FE3_fixed_error_capture",
+            "endpoint": "fixed_error_capture",
+            "control": "FE3",
+            "temperature": 0,
+            "terms": [
+              [
+                "M3",
+                0,
+                1
+              ],
+              [
+                "FE3",
+                0,
+                -1
+              ]
+            ]
+          },
+          {
+            "id": "D_T00_G3_accuracy",
+            "endpoint": "accuracy",
+            "control": "G3",
+            "temperature": 0,
+            "terms": [
+              [
+                "M3",
+                0,
+                1
+              ],
+              [
+                "G3",
+                0,
+                -1
+              ]
+            ]
+          },
+          {
+            "id": "D_T00_G3_balanced_accuracy",
+            "endpoint": "balanced_accuracy",
+            "control": "G3",
+            "temperature": 0,
+            "terms": [
+              [
+                "M3",
+                0,
+                1
+              ],
+              [
+                "G3",
+                0,
+                -1
+              ]
+            ]
+          },
+          {
+            "id": "D_T00_G3_fixed_error_AUROC",
+            "endpoint": "fixed_error_AUROC",
+            "control": "G3",
+            "temperature": 0,
+            "terms": [
+              [
+                "M3",
+                0,
+                1
+              ],
+              [
+                "G3",
+                0,
+                -1
+              ]
+            ]
+          },
+          {
+            "id": "D_T00_G3_fixed_error_capture",
+            "endpoint": "fixed_error_capture",
+            "control": "G3",
+            "temperature": 0,
+            "terms": [
+              [
+                "M3",
+                0,
+                1
+              ],
+              [
+                "G3",
+                0,
+                -1
+              ]
+            ]
+          },
+          {
+            "id": "D_T07_SC3_accuracy",
+            "endpoint": "accuracy",
+            "control": "SC3",
+            "temperature": 0.7,
+            "terms": [
+              [
+                "M3",
+                0.7,
+                1
+              ],
+              [
+                "SC3",
+                0.7,
+                -1
+              ]
+            ]
+          },
+          {
+            "id": "D_T07_SC3_balanced_accuracy",
+            "endpoint": "balanced_accuracy",
+            "control": "SC3",
+            "temperature": 0.7,
+            "terms": [
+              [
+                "M3",
+                0.7,
+                1
+              ],
+              [
+                "SC3",
+                0.7,
+                -1
+              ]
+            ]
+          },
+          {
+            "id": "D_T07_SC3_fixed_error_AUROC",
+            "endpoint": "fixed_error_AUROC",
+            "control": "SC3",
+            "temperature": 0.7,
+            "terms": [
+              [
+                "M3",
+                0.7,
+                1
+              ],
+              [
+                "SC3",
+                0.7,
+                -1
+              ]
+            ]
+          },
+          {
+            "id": "D_T07_SC3_fixed_error_capture",
+            "endpoint": "fixed_error_capture",
+            "control": "SC3",
+            "temperature": 0.7,
+            "terms": [
+              [
+                "M3",
+                0.7,
+                1
+              ],
+              [
+                "SC3",
+                0.7,
+                -1
+              ]
+            ]
+          },
+          {
+            "id": "D_T07_FE3_accuracy",
+            "endpoint": "accuracy",
+            "control": "FE3",
+            "temperature": 0.7,
+            "terms": [
+              [
+                "M3",
+                0.7,
+                1
+              ],
+              [
+                "FE3",
+                0.7,
+                -1
+              ]
+            ]
+          },
+          {
+            "id": "D_T07_FE3_balanced_accuracy",
+            "endpoint": "balanced_accuracy",
+            "control": "FE3",
+            "temperature": 0.7,
+            "terms": [
+              [
+                "M3",
+                0.7,
+                1
+              ],
+              [
+                "FE3",
+                0.7,
+                -1
+              ]
+            ]
+          },
+          {
+            "id": "D_T07_FE3_fixed_error_AUROC",
+            "endpoint": "fixed_error_AUROC",
+            "control": "FE3",
+            "temperature": 0.7,
+            "terms": [
+              [
+                "M3",
+                0.7,
+                1
+              ],
+              [
+                "FE3",
+                0.7,
+                -1
+              ]
+            ]
+          },
+          {
+            "id": "D_T07_FE3_fixed_error_capture",
+            "endpoint": "fixed_error_capture",
+            "control": "FE3",
+            "temperature": 0.7,
+            "terms": [
+              [
+                "M3",
+                0.7,
+                1
+              ],
+              [
+                "FE3",
+                0.7,
+                -1
+              ]
+            ]
+          },
+          {
+            "id": "D_T07_G3_accuracy",
+            "endpoint": "accuracy",
+            "control": "G3",
+            "temperature": 0.7,
+            "terms": [
+              [
+                "M3",
+                0.7,
+                1
+              ],
+              [
+                "G3",
+                0.7,
+                -1
+              ]
+            ]
+          },
+          {
+            "id": "D_T07_G3_balanced_accuracy",
+            "endpoint": "balanced_accuracy",
+            "control": "G3",
+            "temperature": 0.7,
+            "terms": [
+              [
+                "M3",
+                0.7,
+                1
+              ],
+              [
+                "G3",
+                0.7,
+                -1
+              ]
+            ]
+          },
+          {
+            "id": "D_T07_G3_fixed_error_AUROC",
+            "endpoint": "fixed_error_AUROC",
+            "control": "G3",
+            "temperature": 0.7,
+            "terms": [
+              [
+                "M3",
+                0.7,
+                1
+              ],
+              [
+                "G3",
+                0.7,
+                -1
+              ]
+            ]
+          },
+          {
+            "id": "D_T07_G3_fixed_error_capture",
+            "endpoint": "fixed_error_capture",
+            "control": "G3",
+            "temperature": 0.7,
+            "terms": [
+              [
+                "M3",
+                0.7,
+                1
+              ],
+              [
+                "G3",
+                0.7,
+                -1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "same_temperature_fixed_error_sensitivity",
+        "size": 18,
+        "tails": [
+          0.001388888888888889,
+          0.9986111111111111
+        ],
+        "contrasts": [
+          {
+            "id": "S_I_SC3_fixed_error_AUROC",
+            "endpoint": "fixed_error_AUROC",
+            "control": "SC3",
+            "terms": [
+              [
+                "M3",
+                0.7,
+                1
+              ],
+              [
+                "SC3",
+                0.7,
+                -1
+              ],
+              [
+                "M3",
+                0,
+                -1
+              ],
+              [
+                "SC3",
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "id": "S_I_SC3_fixed_error_capture",
+            "endpoint": "fixed_error_capture",
+            "control": "SC3",
+            "terms": [
+              [
+                "M3",
+                0.7,
+                1
+              ],
+              [
+                "SC3",
+                0.7,
+                -1
+              ],
+              [
+                "M3",
+                0,
+                -1
+              ],
+              [
+                "SC3",
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "id": "S_I_FE3_fixed_error_AUROC",
+            "endpoint": "fixed_error_AUROC",
+            "control": "FE3",
+            "terms": [
+              [
+                "M3",
+                0.7,
+                1
+              ],
+              [
+                "FE3",
+                0.7,
+                -1
+              ],
+              [
+                "M3",
+                0,
+                -1
+              ],
+              [
+                "FE3",
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "id": "S_I_FE3_fixed_error_capture",
+            "endpoint": "fixed_error_capture",
+            "control": "FE3",
+            "terms": [
+              [
+                "M3",
+                0.7,
+                1
+              ],
+              [
+                "FE3",
+                0.7,
+                -1
+              ],
+              [
+                "M3",
+                0,
+                -1
+              ],
+              [
+                "FE3",
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "id": "S_I_G3_fixed_error_AUROC",
+            "endpoint": "fixed_error_AUROC",
+            "control": "G3",
+            "terms": [
+              [
+                "M3",
+                0.7,
+                1
+              ],
+              [
+                "G3",
+                0.7,
+                -1
+              ],
+              [
+                "M3",
+                0,
+                -1
+              ],
+              [
+                "G3",
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "id": "S_I_G3_fixed_error_capture",
+            "endpoint": "fixed_error_capture",
+            "control": "G3",
+            "terms": [
+              [
+                "M3",
+                0.7,
+                1
+              ],
+              [
+                "G3",
+                0.7,
+                -1
+              ],
+              [
+                "M3",
+                0,
+                -1
+              ],
+              [
+                "G3",
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "id": "S_D_T00_SC3_fixed_error_AUROC",
+            "endpoint": "fixed_error_AUROC",
+            "control": "SC3",
+            "temperature": 0,
+            "terms": [
+              [
+                "M3",
+                0,
+                1
+              ],
+              [
+                "SC3",
+                0,
+                -1
+              ]
+            ]
+          },
+          {
+            "id": "S_D_T00_SC3_fixed_error_capture",
+            "endpoint": "fixed_error_capture",
+            "control": "SC3",
+            "temperature": 0,
+            "terms": [
+              [
+                "M3",
+                0,
+                1
+              ],
+              [
+                "SC3",
+                0,
+                -1
+              ]
+            ]
+          },
+          {
+            "id": "S_D_T00_FE3_fixed_error_AUROC",
+            "endpoint": "fixed_error_AUROC",
+            "control": "FE3",
+            "temperature": 0,
+            "terms": [
+              [
+                "M3",
+                0,
+                1
+              ],
+              [
+                "FE3",
+                0,
+                -1
+              ]
+            ]
+          },
+          {
+            "id": "S_D_T00_FE3_fixed_error_capture",
+            "endpoint": "fixed_error_capture",
+            "control": "FE3",
+            "temperature": 0,
+            "terms": [
+              [
+                "M3",
+                0,
+                1
+              ],
+              [
+                "FE3",
+                0,
+                -1
+              ]
+            ]
+          },
+          {
+            "id": "S_D_T00_G3_fixed_error_AUROC",
+            "endpoint": "fixed_error_AUROC",
+            "control": "G3",
+            "temperature": 0,
+            "terms": [
+              [
+                "M3",
+                0,
+                1
+              ],
+              [
+                "G3",
+                0,
+                -1
+              ]
+            ]
+          },
+          {
+            "id": "S_D_T00_G3_fixed_error_capture",
+            "endpoint": "fixed_error_capture",
+            "control": "G3",
+            "temperature": 0,
+            "terms": [
+              [
+                "M3",
+                0,
+                1
+              ],
+              [
+                "G3",
+                0,
+                -1
+              ]
+            ]
+          },
+          {
+            "id": "S_D_T07_SC3_fixed_error_AUROC",
+            "endpoint": "fixed_error_AUROC",
+            "control": "SC3",
+            "temperature": 0.7,
+            "terms": [
+              [
+                "M3",
+                0.7,
+                1
+              ],
+              [
+                "SC3",
+                0.7,
+                -1
+              ]
+            ]
+          },
+          {
+            "id": "S_D_T07_SC3_fixed_error_capture",
+            "endpoint": "fixed_error_capture",
+            "control": "SC3",
+            "temperature": 0.7,
+            "terms": [
+              [
+                "M3",
+                0.7,
+                1
+              ],
+              [
+                "SC3",
+                0.7,
+                -1
+              ]
+            ]
+          },
+          {
+            "id": "S_D_T07_FE3_fixed_error_AUROC",
+            "endpoint": "fixed_error_AUROC",
+            "control": "FE3",
+            "temperature": 0.7,
+            "terms": [
+              [
+                "M3",
+                0.7,
+                1
+              ],
+              [
+                "FE3",
+                0.7,
+                -1
+              ]
+            ]
+          },
+          {
+            "id": "S_D_T07_FE3_fixed_error_capture",
+            "endpoint": "fixed_error_capture",
+            "control": "FE3",
+            "temperature": 0.7,
+            "terms": [
+              [
+                "M3",
+                0.7,
+                1
+              ],
+              [
+                "FE3",
+                0.7,
+                -1
+              ]
+            ]
+          },
+          {
+            "id": "S_D_T07_G3_fixed_error_AUROC",
+            "endpoint": "fixed_error_AUROC",
+            "control": "G3",
+            "temperature": 0.7,
+            "terms": [
+              [
+                "M3",
+                0.7,
+                1
+              ],
+              [
+                "G3",
+                0.7,
+                -1
+              ]
+            ]
+          },
+          {
+            "id": "S_D_T07_G3_fixed_error_capture",
+            "endpoint": "fixed_error_capture",
+            "control": "G3",
+            "temperature": 0.7,
+            "terms": [
+              [
+                "M3",
+                0.7,
+                1
+              ],
+              [
+                "G3",
+                0.7,
+                -1
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "gate": {
+    "must_show_before_paid_request": [
+      "explicit approved exact frozen queue and cost cap",
+      "fresh CNY balance at least required reservation",
+      "all-in billed input and output bounds for every slot",
+      "failures and timeouts covered by per-request bound, or documented provider-enforced total spending ceiling",
+      "executor tested offline for atomic reserve-before-send and durable at-most-once attempt",
+      "read-only model and route admission still valid"
+    ],
+    "planned_first_wave_checks": [
+      "collect eight originally scheduled cells for first claim only as they appear in the ledger",
+      "return model identity, provider request IDs, system_fingerprint if available, nonthinking JSON and token accounting; decide on technical criteria only"
+    ],
+    "stop": [
+      "unbounded cost or reservation invariant violation",
+      "account or route failure, requested/served alias mismatch, documented delivery setting mismatch or fingerprint drift",
+      "hash drift, label leakage, inconsistent usage, duplicated attempt",
+      "ambiguous timeout, transport or provider status until receipt and charge can be reconciled",
+      "window deadline reached at 18 hours from first request",
+      "when over 90 case blocks become definitively incomplete, complete-case inferential threshold cannot be met"
+    ],
+    "fingerprint_absence": "If provider omits the fingerprint throughout, log absence and limit interpretation to the documented route and interleaved service window. A transition from recorded fingerprint to missing, or between fingerprints, pauses execution and requires technical reconciliation before any continuation.",
+    "interruption": "Previously started slots are never resent and their reservations remain held until receipt reconciliation. Resume on unsent slots in frozen order only within the original window and reconciled configuration. A materially changed route or elapsed window invalidates pooled analysis.",
+    "new_output_opening": "Store complete raw responses and technical statuses during execution. Compute scientific endpoints only after technical termination and common-complete membership is frozen.",
+    "author_case_exclusion": "Prior exposed R3 sample and SSN labels retained. Scope is same-window service configuration.",
+    "dispatch_state": "OFFLINE_ONLY_EXECUTOR_NOT_IMPLEMENTED_OR_ADMITTED"
+  },
+  "budget": {
+    "currency": "CNY",
+    "peak_uncached_input_per_million": 2,
+    "peak_output_per_million": 8,
+    "estimated_from_historical_usage": 23.24616,
+    "conditional_reserve_total": 88.4736,
+    "conditional_cap": 88.48,
+    "per_slot_conditional_input": 512,
+    "per_slot_api_output_cap": 128,
+    "per_slot_conditional_max": 0.002048,
+    "verified_balance_at_check": 44.24,
+    "shortfall_vs_cap": 44.24,
+    "billable_input_verified": false,
+    "failed_attempt_upper_bound_verified": false,
+    "public_template_input_token_estimate_max": 322,
+    "public_template_input_token_estimate_total": 11277480,
+    "public_template_and_historical_output_peak_cny": 24.28296
+  },
+  "generation_requests_this_stage": 0,
+  "source_verification_sha256": "881d624af272c656406c3631bc5fa0dc0806cf094a310d06881ac034f8bdaf20",
+  "source_r3_journal_sha256": "29abfad76fa804b0c0a6daa9872f401658f4b3f8fd3fd615a5580a3037477a61"
+}

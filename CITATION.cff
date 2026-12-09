@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: "If you use this electronic supplement or its replay code, please cite the article below."
+title: "Electronic supplement and aggregate replay for Diagnosing Disagreement Observability Collapse in LLM Knowledge Verification: A Matched Test of Task-Aligned Views"
+type: software
+authors:
+  - family-names: Liang
+    given-names: Zhehao
+    affiliation: "College of Software, Jilin University, Changchun, Jilin 130012, China"
+  - family-names: Liu
+    given-names: Lu
+    affiliation: "College of Software; College of Computer Science and Technology; Key Laboratory of Symbolic Computation and Knowledge Engineering of Ministry of Education, Jilin University, Changchun, Jilin 130012, China"
+  - family-names: Peng
+    given-names: Tao
+    affiliation: "College of Software; College of Computer Science and Technology; Key Laboratory of Symbolic Computation and Knowledge Engineering of Ministry of Education, Jilin University, Changchun, Jilin 130012, China"
+version: "1.0.0"
+date-released: "2026-12-09"
+license: CC-BY-4.0
+keywords:
+  - large language models
+  - knowledge verification
+  - disagreement observability collapse
+  - task-aligned multi-view verification
+  - selective review
+  - reproducibility
+abstract: >-
+  Electronic supplement accompanying the manuscript submitted to Knowledge-Based
+  Systems (KNOSYS-D-26-19966). The package contains the exact prompt templates and
+  parsers, frozen aggregate inputs, display tables, SSN evidence addenda, and
+  offline replay scripts that regenerate the reported classification, AUROC,
+  interval, and fixed-capacity capture results. Raw provider journals and
+  unreleased construction cases are not included.
+requirements:
+  - "Python >= 3.11"
+  - "NumPy >= 2.3"
+references:
+  - type: article
+    title: "Diagnosing Disagreement Observability Collapse in LLM Knowledge Verification: A Matched Test of Task-Aligned Views"
+    authors:
+      - family-names: Liang
+        given-names: Zhehao
+      - family-names: Liu
+        given-names: Lu
+      - family-names: Peng
+        given-names: Tao
+    journal: Knowledge-Based Systems
+    status: submitted
+    notes: "Manuscript reference number KNOSYS-D-26-19966"
